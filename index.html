@@ -111,6 +111,15 @@ details p{color:var(--muted);padding:0 18px 17px;font-size:15px}
 .support-box .item a{color:#e8f1ff;font-weight:900;font-size:16px}
 .support-box .note{color:#cfe2ff;margin-top:12px;padding:0 18px}
 .support-box .note:last-of-type{padding-bottom:20px}
+.book-form{display:grid;gap:14px;margin-top:6px}
+.book-form .field{display:grid;gap:6px}
+.book-form label{font-weight:800;color:var(--navy);font-size:15px}
+.book-form input,.book-form select,.book-form textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px}
+.book-form input:focus,.book-form select:focus,.book-form textarea:focus{border-color:var(--blue);outline:3px solid #cfe4ff;outline-offset:1px}
+.book-form textarea{resize:vertical;min-height:84px}
+.book-btn{border:0;cursor:pointer;width:100%;background:linear-gradient(135deg,var(--navy),#0d3b8f);color:#fff;font:inherit}
+.book-ok{display:none;background:#e8f8ee;border:1px solid #9adbb0;color:#116332;font-weight:800;border-radius:14px;padding:14px 16px;margin-bottom:16px;text-align:center}
+.book-ok:target{display:block}
 .card.contact{background:radial-gradient(700px 360px at 85% -20%,rgba(56,189,248,.45),transparent 60%),linear-gradient(135deg,var(--navy2),#0d3b8f);color:#fff;text-align:center;border:none;box-shadow:var(--shadow-lg)}
 .card.contact h2{color:#fff}
 .card.contact h2::after{background:linear-gradient(90deg,var(--amber),#ff8a3d);margin-left:auto;margin-right:auto}
@@ -202,6 +211,45 @@ footer a{color:#7dd3fc;font-weight:800}
     </div>
     <p class="note">GST Included in All Plans · Total price shown includes GST</p>
     <p class="note">Entertainment: 14 OTT Apps FREE With Your Plan — Sony LIV, discovery+, NammaFlix, Shemaroo, Hungama Play, Times Play, PLUS, playflix, Watcho, Shemaroo Bhakti, Jojo, Shemaroo Gujarati, ShortsTV, Stage — included with your internet plan.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="card">
+    <h2>Book Your Plan</h2>
+    <p class="lead">Fill the form below and we will contact you soon.</p>
+    <p id="book-success" class="book-ok">Thank you! Your booking request has been received. Hum jald contact karenge.</p>
+    <form class="book-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
+      <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <div class="field">
+        <label for="bk-name">Name *</label>
+        <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
+      </div>
+      <div class="field">
+        <label for="bk-mobile">Mobile Number *</label>
+        <input id="bk-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required>
+      </div>
+      <div class="field">
+        <label for="bk-plan">Plan *</label>
+        <select id="bk-plan" name="plan" required>
+          <option value="" disabled selected>Select a plan</option>
+          <option value="100 Mbps — 3+2 (5 Months) — ₹2,885 GST included">100 Mbps — 3+2 (5 Months) — ₹2,885 GST included</option>
+          <option value="200 Mbps — 3+2 (5 Months) — ₹3,297 GST included">200 Mbps — 3+2 (5 Months) — ₹3,297 GST included</option>
+          <option value="100 Mbps — 6+3 (9 Months) — ₹4,875 GST included">100 Mbps — 6+3 (9 Months) — ₹4,875 GST included</option>
+          <option value="200 Mbps — 6+3 (9 Months) — ₹5,618 GST included">200 Mbps — 6+3 (9 Months) — ₹5,618 GST included</option>
+          <option value="100 Mbps — 9+3 (12 Months) — ₹6,075 GST included">100 Mbps — 9+3 (12 Months) — ₹6,075 GST included</option>
+          <option value="200 Mbps — 9+3 (12 Months) — ₹7,066 GST included">200 Mbps — 9+3 (12 Months) — ₹7,066 GST included</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bk-address">Address *</label>
+        <textarea id="bk-address" name="address" placeholder="Full address with area and pincode" required></textarea>
+      </div>
+      <button class="btn book-btn" type="submit">Submit Booking</button>
+    </form>
   </div>
 </section>
 
