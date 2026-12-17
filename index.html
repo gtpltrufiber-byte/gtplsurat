@@ -402,5 +402,68 @@ document.querySelectorAll('[data-book]').forEach(function(el){
   });
 });
 </script>
+<script>
+(function(){
+ try{
+  var q=new URLSearchParams(location.search), LS=window.localStorage;
+  if(q.get('me')==='1'){try{LS.setItem('gtpl_me','1');}catch(e){} alert('Ye phone ab visitor alert mein count nahi hoga');}
+  try{ if(LS.getItem('gtpl_me')==='1') return; }catch(e){}
+  var ua=navigator.userAgent||'', ref=document.referrer||'';
+  var raw=(q.get('source')||q.get('s')||q.get('utm_source')||'').toLowerCase();
+  var M={'qr-scan':'QR Scan','qr':'QR Scan','scan':'QR Scan','insta':'Instagram',ig:'Instagram',instagram:'Instagram',fb:'Facebook',facebook:'Facebook',wa:'WhatsApp',whatsapp:'WhatsApp',status:'WhatsApp Status',reel:'Reel',yt:'YouTube',youtube:'YouTube',card:'Visiting Card',sms:'SMS',google:'Google Search',direct:'Seedha link / WhatsApp chat'};
+  var src=M[raw]||(raw?raw:'');
+  if(!src){
+    try{ src=sessionStorage.getItem('gtpl_src')||''; }catch(e){}
+  }
+  if(!src){
+    if(/Instagram/i.test(ua)||/instagram\.com/.test(ref)) src='Instagram';
+    else if(/FBAN|FBAV|FB_IAB/i.test(ua)||/facebook\.com|fb\.com/.test(ref)) src='Facebook';
+    else if(/whatsapp/i.test(ref)) src='WhatsApp';
+    else if(/google\./.test(ref)) src='Google Search';
+    else if(/youtube/.test(ref)) src='YouTube';
+    else if(ref&&ref.indexOf(location.host)<0) src='Link ('+ref.replace(/^https?:\/\//,'').split('/')[0]+')';
+    else src='Seedha link / WhatsApp chat';
+  }
+  if(raw) try{sessionStorage.setItem('gtpl_src',src)}catch(e){}
+  var dev=/Android/i.test(ua)?'Android':(/iPhone|iPad|iPod/i.test(ua)?'iPhone':(/Mobile/i.test(ua)?'Mobile':'Computer'));
+  function nt(t,m){try{fetch('https://ntfy.sh/',{method:'POST',keepalive:true,body:JSON.stringify({topic:'gtpl-9143a063d6817220',title:t,message:m,priority:4,tags:['bell']})}).catch(function(){})}catch(e){}}
+  function fs(subj,lines){nt(subj,lines);return fetch('https://formsubmit.co/ajax/gtpltrufiber@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:subj,_template:'box',_captcha:'false',alert:lines})}).catch(function(){})}
+  var geo=null;
+  var gp=Promise.race([fetch('https://get.geojs.io/v1/ip/geo.json').then(function(r){return r.json()}).then(function(g){geo=[g.city,g.region].filter(Boolean).join(', ')||null}).catch(function(){}),new Promise(function(r){setTimeout(r,1800)})]);
+  function nowStr(){try{return new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',hour12:true});}catch(e){return new Date().toString();}}
+  function send(kind,subject,lines){return gp.then(function(){fs(subject,lines);});}
+  var last=0; try{last=+LS.getItem('gtpl_v_t')||0;}catch(e){}
+  if(Date.now()-last>2*60e3){
+    try{LS.setItem('gtpl_v_t',String(Date.now()));}catch(e){}
+    gp.then(function(){fs('GTPL VISIT '+src+' | '+(geo||'?')+' | '+dev,'NEW VISITOR\nKahan se: '+src+'\nArea: '+(geo||'?')+'\nPhone/Computer: '+dev+'\nTime: '+nowStr());});
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="tel:"],a[href*="wa.me"],a[href*="api.whatsapp"]'); if(!a) return;
+    var kind=(a.getAttribute('href')||'').indexOf('tel:')===0?'call':'whatsapp';
+    var key='gtpl_click_'+kind, clast=0; try{clast=+LS.getItem(key)||0;}catch(e){}
+    if(Date.now()-clast<60e3) return;
+    try{LS.setItem(key,String(Date.now()));}catch(e){}
+    gp.then(function(){fs('GTPL CLICK '+kind+' '+src+' | '+(geo||'?')+' | '+dev,'HOT LEAD - customer ne '+(kind==='call'?'CALL':'WHATSAPP')+' button dabaya\nKahan se: '+src+'\nArea: '+(geo||'?')+'\nPhone/Computer: '+dev+'\nTime: '+nowStr());});
+  },true);
+  ['book-100','book-200'].forEach(function(id){
+    var form=document.getElementById(id); if(!form) return;
+    form.addEventListener('submit',function(ev){
+      if(form.getAttribute('data-gtpl-alert-sent')==='1') return;
+      ev.preventDefault();
+      var get=function(n){var el=form.querySelector('[name="'+n+'"]');return el?String(el.value||'').trim():'';};
+      var nm=get('name'), mob=get('mobile'), plan=get('plan'), addr=get('address');
+      var lines='NEW BOOKING\nNaam: '+nm+'\nMobile: '+mob+'\nPlan: '+plan+'\nAddress: '+addr+'\nKahan se: '+src+'\nArea: '+(geo||'?')+'\nPhone/Computer: '+dev+'\nTime: '+nowStr();
+      var subj='GTPL BOOKING | '+src+' | '+(geo||'?')+' | '+dev;
+      form.setAttribute('data-gtpl-alert-sent','1');
+      var done=function(){ try{form.submit();}catch(e){} };
+      var p=gp.then(function(){return fs(subj,lines);}).catch(function(){});
+      var timer=setTimeout(done,1800);
+      Promise.race([p,new Promise(function(r){setTimeout(r,1800);})]).then(function(){clearTimeout(timer);done();});
+    });
+  });
+ }catch(e){}
+})();
+</script>
+
 </body>
 </html>
