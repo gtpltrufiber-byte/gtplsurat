@@ -43,8 +43,6 @@ a{color:var(--accent)}
 .btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
 .hero-card{background:#fff;color:var(--ink);border-radius:12px;padding:22px 24px}
 .hero-card-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hero-price{display:flex;align-items:baseline;gap:7px;padding:12px 0;border-bottom:1px solid var(--line);color:var(--muted)}
-.hero-price b{font-size:32px;line-height:1;color:var(--navy);font-weight:800}
 .hero-points{list-style:none;margin-top:14px}
 .hero-points li{padding:5px 0 5px 26px;position:relative;font-weight:600}
 .hero-points li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
@@ -61,16 +59,16 @@ h3:not(.iptv-band *){color:var(--navy)}
 .tenure{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
 .tenure span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--navy);background:var(--bg)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.plan{border:1px solid var(--line);border-top:4px solid #c3d2e2;border-radius:10px;padding:22px;background:#fff}
-.plan.pop{border-top-color:var(--accent)}
-.plan .speed{color:var(--muted);font-size:17px}
-.plan .speed b{font-size:29px;color:var(--navy);font-weight:800}
-.plan .amount{font-size:34px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
-.plan .per{color:var(--muted)}
-.plan .total{color:var(--muted);font-size:14.5px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
-.plan ul{list-style:none;margin-top:12px}
-.plan ul li{padding:4px 0 4px 24px;position:relative}
-.plan ul li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+.plan-rows{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.plan-row{display:grid;grid-template-columns:170px 150px 215px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;background:#fff}
+.plan-row+.plan-row{border-top:1px solid var(--line)}
+.plan-row.pop{box-shadow:inset 4px 0 0 var(--accent)}
+.plan-duration{font-weight:800;color:var(--navy);font-size:17px}
+.plan-monthly{color:var(--muted);font-size:15px;white-space:nowrap}
+.plan-monthly b{font-size:27px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
+.plan-total{color:var(--muted);font-size:15px;line-height:1.45}
+.plan-total b{color:var(--ink)}
+.plan-perks{color:var(--muted);font-size:14px;line-height:1.45}
 .note{color:var(--muted);font-size:14.5px;margin-top:16px}
 html body .ott-line,p.ott-line{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px;color:var(--muted)}
 .docs,.items,.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -145,13 +143,12 @@ section{padding:24px 14px 0}
 .stats{padding:0 14px}
 }
 
-.speed-box{border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:18px;background:#fbfdff}
-.speed-box>h3{color:var(--navy);margin:0 0 14px;font-size:23px}
-.speed-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.speed-box{border:1.5px solid #b7c9dd;border-radius:14px;padding:24px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.speed-box>h3{color:var(--navy);margin:0 0 18px;font-size:23px}
 .box-form{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
 .field.wide{grid-column:1/-1}
-@media (max-width:900px){.speed-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.speed-plans{grid-template-columns:minmax(0,1fr)}.speed-box{padding:16px}.field.wide{grid-column:auto}}
+@media (max-width:900px){.plan-row{grid-template-columns:150px 135px 190px}.plan-perks{grid-column:1/-1}}
+@media (max-width:640px){.plan-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;padding:15px 16px}.plan-duration,.plan-perks{grid-column:1/-1}.plan-monthly b{font-size:25px}.speed-box{padding:18px}.field.wide{grid-column:auto}}
 
 /* compact professional buttons */
 .bar .btn{flex:0 1 200px;padding:9px 18px;font-size:15px;border-radius:999px}
@@ -172,9 +169,7 @@ section{padding:24px 14px 0}
 <p class="who">Nasru Saiyed · Senior Sales Executive</p>
 <div class="cta"><a class="btn btn-primary" href="#plans">See Plans</a><a class="btn btn-secondary" href="#plans">Book Your Plan</a></div>
 </div><div class="hero-card">
-<p class="hero-card-title">Plans from</p>
-<p class="hero-price"><b>₹429</b><span>/month · 100 Mbps</span></p>
-<p class="hero-price"><b>₹499</b><span>/month · 200 Mbps</span></p>
+<p class="hero-card-title">With Every Connection</p>
 <ul class="hero-points"><li>Free To Use Router</li><li>Free Installation</li><li>Zero Deposit</li><li>14 OTT Apps</li></ul>
 </div></div></div>
 <div class="stats">
@@ -189,23 +184,11 @@ section{padding:24px 14px 0}
     <h2>Plans — Choose Your Plan</h2>
     <p class="lead">The longer the plan, the lower the monthly price.</p>
     <p id="book-success" class="success"><strong>Thank You!</strong> आपका booking हो गया है। हम आपको call/message करके आगे की details देंगे।</p>
-    <div class="tenure"><span>3+2 · 5 Months</span><span>6+3 · 9 Months</span><span>9+3 · 12 Months</span></div>
-    <div class="speed-box"><h3>100 Mbps</h3><div class="speed-plans"><div class="plan">
-        <p class="speed"><b>100</b> Mbps</p>
-        <p><span class="amount">₹489</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹2,885 · 5 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div><div class="plan">
-        <p class="speed"><b>100</b> Mbps</p>
-        <p><span class="amount">₹459</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹4,875 · 9 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div><div class="plan">
-        <p class="speed"><b>100</b> Mbps</p>
-        <p><span class="amount">₹429</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹6,075 · 12 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div></div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+    <div class="speed-box"><h3>100 Mbps</h3><div class="plan-rows">
+        <div class="plan-row"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹489</b>/month</span><span class="plan-total">Total <b>₹2,885</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+        <div class="plan-row"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹459</b>/month</span><span class="plan-total">Total <b>₹4,875</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+        <div class="plan-row"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹429</b>/month</span><span class="plan-total">Total <b>₹6,075</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+      </div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
       <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
       <input type="hidden" name="_captcha" value="false">
@@ -220,22 +203,11 @@ section{padding:24px 14px 0}
       <div class="field wide"><label for="bk100-address">Address *</label><textarea id="bk100-address" name="address" placeholder="Full address with area and pincode" required></textarea></div>
       <button class="btn book-btn" type="submit">Submit Booking</button>
     </form></div>
-    <div class="speed-box"><h3>200 Mbps</h3><div class="speed-plans"><div class="plan pop">
-                <p class="speed"><b>200</b> Mbps</p>
-        <p><span class="amount">₹559</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹3,297 · 5 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div><div class="plan pop">
-                <p class="speed"><b>200</b> Mbps</p>
-        <p><span class="amount">₹529</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹5,618 · 9 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div><div class="plan pop">
-                <p class="speed"><b>200</b> Mbps</p>
-        <p><span class="amount">₹499</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹7,066 · 12 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div></div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+    <div class="speed-box"><h3>200 Mbps</h3><div class="plan-rows">
+        <div class="plan-row pop"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹559</b>/month</span><span class="plan-total">Total <b>₹3,297</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+        <div class="plan-row pop"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹529</b>/month</span><span class="plan-total">Total <b>₹5,618</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+        <div class="plan-row pop"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹499</b>/month</span><span class="plan-total">Total <b>₹7,066</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
+      </div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
       <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
       <input type="hidden" name="_captcha" value="false">
