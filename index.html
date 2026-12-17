@@ -144,6 +144,14 @@ h2{font-size:24px}
 section{padding:24px 14px 0}
 .stats{padding:0 14px}
 }
+
+.speed-box{border:1px solid var(--line);border-radius:12px;padding:22px;margin-top:18px;background:#fbfdff}
+.speed-box>h3{color:var(--navy);margin:0 0 14px;font-size:23px}
+.speed-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.box-form{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
+.field.wide{grid-column:1/-1}
+@media (max-width:900px){.speed-plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.speed-plans{grid-template-columns:minmax(0,1fr)}.speed-box{padding:16px}.field.wide{grid-column:auto}}
 </style>
 </head>
 <body>
@@ -156,7 +164,7 @@ section{padding:24px 14px 0}
 <h1>GTPL TruFiber</h1>
 <p class="sub">Fiber Broadband for Homes, Shops, Offices &amp; Factories</p>
 <p class="who">Nasru Saiyed · Senior Sales Executive</p>
-<div class="cta"><a class="btn btn-primary" href="#plans">See Plans</a><a class="btn btn-secondary" href="#book">Book Your Plan</a></div>
+<div class="cta"><a class="btn btn-primary" href="#plans">See Plans</a><a class="btn btn-secondary" href="#plans">Book Your Plan</a></div>
 </div><div class="hero-card">
 <p class="hero-card-title">Plans from</p>
 <p class="hero-price"><b>₹429</b><span>/month · 100 Mbps</span></p>
@@ -174,88 +182,73 @@ section{padding:24px 14px 0}
   <div class="card">
     <h2>Plans — Choose Your Plan</h2>
     <p class="lead">The longer the plan, the lower the monthly price.</p>
+    <p id="book-success" class="success">Thank you! Your booking request has been received. Hum jald contact karenge.</p>
     <div class="tenure"><span>3+2 · 5 Months</span><span>6+3 · 9 Months</span><span>9+3 · 12 Months</span></div>
-    <div class="grid">
-      <div class="plan">
+    <div class="speed-box"><h3>100 Mbps</h3><div class="speed-plans"><div class="plan">
         <p class="speed"><b>100</b> Mbps</p>
         <p><span class="amount">₹489</span> <span class="per">/month</span></p>
         <p class="total">Total ₹2,885 · 5 Months (GST included)</p>
         <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-      <div class="plan pop">
-                <p class="speed"><b>200</b> Mbps</p>
-        <p><span class="amount">₹559</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹3,297 · 5 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-      <div class="plan">
+      </div><div class="plan">
         <p class="speed"><b>100</b> Mbps</p>
         <p><span class="amount">₹459</span> <span class="per">/month</span></p>
         <p class="total">Total ₹4,875 · 9 Months (GST included)</p>
         <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-      <div class="plan pop">
-                <p class="speed"><b>200</b> Mbps</p>
-        <p><span class="amount">₹529</span> <span class="per">/month</span></p>
-        <p class="total">Total ₹5,618 · 9 Months (GST included)</p>
-        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-      <div class="plan">
+      </div><div class="plan">
         <p class="speed"><b>100</b> Mbps</p>
         <p><span class="amount">₹429</span> <span class="per">/month</span></p>
         <p class="total">Total ₹6,075 · 12 Months (GST included)</p>
         <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-      <div class="plan pop">
+      </div></div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
+      <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <div class="field"><label for="bk100-name">Name *</label><input id="bk100-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+      <div class="field"><label for="bk100-mobile">Mobile Number *</label><input id="bk100-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required></div>
+      <div class="field"><label for="bk100-plan">Plan *</label><select id="bk100-plan" name="plan" required><option value="" disabled selected>Select a plan</option>
+          <option value="100 Mbps — 3+2 (5 Months) — ₹2,885 GST included">100 Mbps — 3+2 (5 Months) — ₹2,885 GST included</option>
+          <option value="100 Mbps — 6+3 (9 Months) — ₹4,875 GST included">100 Mbps — 6+3 (9 Months) — ₹4,875 GST included</option>
+          <option value="100 Mbps — 9+3 (12 Months) — ₹6,075 GST included">100 Mbps — 9+3 (12 Months) — ₹6,075 GST included</option>
+        </select></div>
+      <div class="field wide"><label for="bk100-address">Address *</label><textarea id="bk100-address" name="address" placeholder="Full address with area and pincode" required></textarea></div>
+      <button class="btn book-btn" type="submit">Submit Booking</button>
+    </form></div>
+    <div class="speed-box"><h3>200 Mbps</h3><div class="speed-plans"><div class="plan pop">
+                <p class="speed"><b>200</b> Mbps</p>
+        <p><span class="amount">₹559</span> <span class="per">/month</span></p>
+        <p class="total">Total ₹3,297 · 5 Months (GST included)</p>
+        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
+      </div><div class="plan pop">
+                <p class="speed"><b>200</b> Mbps</p>
+        <p><span class="amount">₹529</span> <span class="per">/month</span></p>
+        <p class="total">Total ₹5,618 · 9 Months (GST included)</p>
+        <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
+      </div><div class="plan pop">
                 <p class="speed"><b>200</b> Mbps</p>
         <p><span class="amount">₹499</span> <span class="per">/month</span></p>
         <p class="total">Total ₹7,066 · 12 Months (GST included)</p>
         <ul><li>Free To Use Router</li><li>Free Installation</li><li>14 OTT Apps</li></ul>
-      </div>
-    </div>
+      </div></div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
+      <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <div class="field"><label for="bk200-name">Name *</label><input id="bk200-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
+      <div class="field"><label for="bk200-mobile">Mobile Number *</label><input id="bk200-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required></div>
+      <div class="field"><label for="bk200-plan">Plan *</label><select id="bk200-plan" name="plan" required><option value="" disabled selected>Select a plan</option>
+          <option value="200 Mbps — 3+2 (5 Months) — ₹3,297 GST included">200 Mbps — 3+2 (5 Months) — ₹3,297 GST included</option>
+          <option value="200 Mbps — 6+3 (9 Months) — ₹5,618 GST included">200 Mbps — 6+3 (9 Months) — ₹5,618 GST included</option>
+          <option value="200 Mbps — 9+3 (12 Months) — ₹7,066 GST included">200 Mbps — 9+3 (12 Months) — ₹7,066 GST included</option>
+        </select></div>
+      <div class="field wide"><label for="bk200-address">Address *</label><textarea id="bk200-address" name="address" placeholder="Full address with area and pincode" required></textarea></div>
+      <button class="btn book-btn" type="submit">Submit Booking</button>
+    </form></div>
     <p class="note">GST Included in All Plans · Total price shown includes GST</p>
     <p class="note ott-line">Entertainment: 14 OTT Apps FREE With Your Plan — Sony LIV, discovery+, NammaFlix, Shemaroo, Hungama Play, Times Play, PLUS, playflix, Watcho, Shemaroo Bhakti, Jojo, Shemaroo Gujarati, ShortsTV, Stage — included with your internet plan.</p>
   </div>
 </section>
 
-<section id="book">
-  <div class="card">
-    <h2>Book Your Plan</h2>
-    <p class="lead">Fill the form below and we will contact you soon.</p>
-    <p id="book-success" class="book-ok">Thank you! Your booking request has been received. Hum jald contact karenge.</p>
-    <form class="book-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
-      <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <div class="field">
-        <label for="bk-name">Name *</label>
-        <input id="bk-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required>
-      </div>
-      <div class="field">
-        <label for="bk-mobile">Mobile Number *</label>
-        <input id="bk-mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number" maxlength="10" pattern="[0-9]{10}" title="Please enter a 10-digit mobile number" required>
-      </div>
-      <div class="field">
-        <label for="bk-plan">Plan *</label>
-        <select id="bk-plan" name="plan" required>
-          <option value="" disabled selected>Select a plan</option>
-          <option value="100 Mbps — 3+2 (5 Months) — ₹2,885 GST included">100 Mbps — 3+2 (5 Months) — ₹2,885 GST included</option>
-          <option value="200 Mbps — 3+2 (5 Months) — ₹3,297 GST included">200 Mbps — 3+2 (5 Months) — ₹3,297 GST included</option>
-          <option value="100 Mbps — 6+3 (9 Months) — ₹4,875 GST included">100 Mbps — 6+3 (9 Months) — ₹4,875 GST included</option>
-          <option value="200 Mbps — 6+3 (9 Months) — ₹5,618 GST included">200 Mbps — 6+3 (9 Months) — ₹5,618 GST included</option>
-          <option value="100 Mbps — 9+3 (12 Months) — ₹6,075 GST included">100 Mbps — 9+3 (12 Months) — ₹6,075 GST included</option>
-          <option value="200 Mbps — 9+3 (12 Months) — ₹7,066 GST included">200 Mbps — 9+3 (12 Months) — ₹7,066 GST included</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="bk-address">Address *</label>
-        <textarea id="bk-address" name="address" placeholder="Full address with area and pincode" required></textarea>
-      </div>
-      <button class="btn book-btn" type="submit">Submit Booking</button>
-    </form>
-  </div>
-</section>
 
 <section>
   <div class="card">
