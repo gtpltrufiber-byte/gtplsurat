@@ -21,157 +21,170 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"GTPL TruFiber Surat","alternateName":"Nasru Saiyed — Senior Sales Executive, GTPL TruFiber","description":"Fiber Broadband for Homes, Shops, Offices & Factories across Surat City. 100 Mbps from ₹429/month, 200 Mbps from ₹499/month. Free router, free installation, zero deposit, 14 OTT apps. GST included.","url":"https://gtpltrufiber-byte.github.io/gtplsurat/","telephone":"+91-98987-36123","priceRange":"₹429 - ₹559 per month","areaServed":{"@type":"City","name":"Surat"},"contactPoint":{"@type":"ContactPoint","telephone":"+91-98987-36123","contactType":"sales","areaServed":"Surat"}}
 </script>
 <style>
-:root{--ink:#0a1628;--navy:#0b2a4a;--accent:#0b63ce;--accent-soft:#8fb8ff;--muted:#5b6b7c;--line:#dfe6ee;--bg:#f6f8fa;--wa:#128c4a}
+:root{--ink:#0a1628;--navy:#062a6f;--accent:#0b63ce;--sky:#0aa5ff;--pink:#ff2d55;--yellow:#ffe45e;--green:#35e07f;--muted:#5b6b7c;--line:#dfe6ee;--bg:#f4f7fb}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;padding-bottom:92px;-webkit-font-smoothing:antialiased}
-img{max-width:100%}
-a{color:var(--accent)}
-:focus-visible{outline:3px solid rgba(11,99,206,.35);outline-offset:2px;border-radius:6px}
-.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);color:var(--navy);display:flex;align-items:center;padding:10px 20px}
-.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em}
+img{max-width:100%} a{color:var(--accent)}
+:focus-visible{outline:3px solid rgba(11,99,206,.4);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 20px}
+.top .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--navy);white-space:nowrap}
 .top .brand img{width:34px;height:34px;border-radius:6px;object-fit:contain}
-.hero{background:var(--navy);color:#fff}
-.hero-inner{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:40px;align-items:center;padding:54px 20px 48px}
-.welcome{color:var(--accent-soft);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:700;margin-bottom:12px}
-.hero h1{font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.025em;font-weight:800;color:#fff}
-.hero .sub{color:#c7d3e0;font-size:19px;margin-top:12px;max-width:560px}
-.hero .who{color:#8fa5bd;font-size:15px;margin-top:16px}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-secondary{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
-.hero-card{background:#fff;color:var(--ink);border-radius:12px;padding:22px 24px}
-.hero-card-title{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.hero-points{list-style:none;margin-top:14px}
-.hero-points li{padding:5px 0 5px 26px;position:relative;font-weight:600}
-.hero-points li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+.topnav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.topnav::-webkit-scrollbar{display:none}
+.topnav a{text-decoration:none;color:var(--navy);font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.topnav a:hover{background:#eef4ff}
+.topbtn{flex:0 0 auto;text-decoration:none;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--navy),var(--sky) 60%,var(--pink));padding:10px 18px;border-radius:999px;font-size:15px}
+.hero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(118deg,#062a6f 0%,#0a5fd7 36%,#0aa5ff 58%,#7a5cff 82%,#ff2d55 118%)}
+.hero::after{content:"";position:absolute;inset:-40% -10% auto auto;width:55%;height:220%;background:rgba(255,255,255,.13);transform:rotate(24deg);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:36px;align-items:center;padding:46px 20px 10px}
+.eyebrow{color:#bfe3ff;text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:800}
+.speednum{font-size:clamp(54px,9vw,92px);font-weight:900;line-height:1;letter-spacing:-.02em;margin-top:8px;text-shadow:0 4px 22px rgba(0,20,60,.35)}
+.tagline{font-size:clamp(24px,4vw,34px);font-weight:900;margin-top:6px}
+.herosub{color:#e8f3ff;font-size:17px;margin-top:10px;max-width:560px}
+.who{color:#cfe6ff;font-size:15px;font-weight:700;margin-top:10px}
+.chips-title{color:#fff;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:16px}
+.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips li{background:rgba(255,255,255,.94);color:var(--navy);font-weight:800;font-size:13.5px;padding:7px 13px;border-radius:999px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;position:relative;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit;min-height:48px}
+.btn-primary{background:#fff;color:var(--navy)}
+.btn-secondary{background:rgba(6,42,111,.55);color:#fff;border-color:rgba(255,255,255,.65)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1.speednum{font-size:clamp(54px,9vw,92px)}
+.perf{position:relative;z-index:1;background:rgba(3,32,72,.42);border:1px solid rgba(255,255,255,.38);border-radius:16px;padding:20px 20px 14px}
+.perf-row{font-weight:800;font-size:16px;margin-bottom:14px}
+.track{background:rgba(255,255,255,.28);height:11px;border-radius:999px;margin-top:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px}
+.f-white{background:#fff;width:88%}.f-yellow{background:var(--yellow);width:72%}.f-green{background:var(--green);width:94%}
+.perf-note{color:#d6ecff;font-size:14px;font-weight:700;border-top:1px solid rgba(255,255,255,.3);padding-top:10px}
+.levels{position:relative;z-index:1;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:18px 20px 30px}
+.level{display:block;text-decoration:none;border-radius:14px;padding:18px;text-align:center;min-height:104px}
+.lvl-tag{display:block;font-size:13px;font-weight:900;letter-spacing:.1em}
+.lvl-speed{display:block;font-size:27px;font-weight:900;line-height:1.15;margin-top:3px}
+.lvl-sub{display:block;font-size:14.5px;font-weight:700;margin-top:4px;opacity:.92}
+.lvl1{background:rgba(255,255,255,.96);color:var(--navy)}
+.lvl2{background:var(--navy);color:#fff;border:3px solid #fff}
+.gaming{background:#fff;color:var(--navy);box-shadow:inset 0 -6px 0 var(--pink)}
 .stats{max-width:1120px;margin:22px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;text-align:center}
-.stat b{display:block;color:var(--navy);font-size:19px}
-.stat span{color:var(--muted);font-size:14px}
+.stat b{display:block;color:var(--navy);font-size:19px}.stat span{color:var(--muted);font-size:14px}
 section{max-width:1120px;margin:0 auto;padding:30px 20px 0}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 h2{font-size:27px;color:var(--navy);letter-spacing:-.015em;line-height:1.25;margin-bottom:6px}
-h3{font-size:20px;color:#fff;letter-spacing:-.01em;margin:26px 0 12px}
-h3:not(.iptv-band *){color:var(--navy)}
+h3{font-size:20px;color:var(--navy);margin:26px 0 12px}
 .lead{color:var(--muted);margin-bottom:18px}
-.tenure{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 20px}
-.tenure span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--navy);background:var(--bg)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .plan-rows{display:grid;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
-.plan-row{display:grid;grid-template-columns:170px 150px 215px minmax(0,1fr);gap:16px;align-items:center;padding:16px 18px;background:#fff}
+.plan-row{display:grid;grid-template-columns:165px 135px 205px minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px;background:#fff}
 .plan-row+.plan-row{border-top:1px solid var(--line)}
-.plan-row.pop{box-shadow:inset 4px 0 0 var(--accent)}
+.plan-row.pop{box-shadow:inset 4px 0 0 var(--pink)}
 .plan-duration{font-weight:800;color:var(--navy);font-size:17px}
-.plan-monthly{color:var(--muted);font-size:15px;white-space:nowrap}
-.plan-monthly b{font-size:27px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
-.plan-total{color:var(--muted);font-size:15px;line-height:1.45}
-.plan-total b{color:var(--ink)}
+.plan-monthly{color:var(--muted);font-size:15px;white-space:nowrap}.plan-monthly b{font-size:27px;color:var(--navy);font-weight:800;letter-spacing:-.02em}
+.plan-total{color:var(--muted);font-size:15px;line-height:1.45}.plan-total b{color:var(--ink)}
 .plan-perks{color:var(--muted);font-size:14px;line-height:1.45}
+.rowbook{text-decoration:none;font-weight:800;color:#fff;background:linear-gradient(100deg,var(--navy),var(--sky));padding:9px 16px;border-radius:999px;white-space:nowrap;font-size:14.5px}
 .note{color:var(--muted);font-size:14.5px;margin-top:16px}
-html body .ott-line,p.ott-line{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px;color:var(--muted)}
+.ott-line{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px;color:var(--muted)}
 .docs,.items,.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .doc,.item,.why>div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
-.doc .n,.step .n{display:block;font-size:21px;font-weight:800;color:var(--accent);margin-bottom:8px;letter-spacing:.02em}
-.item b,.why b{color:var(--navy)}
-.item p,.why p{color:var(--muted);font-size:15px;margin-top:3px}
+.doc .n,.step .n{display:block;font-size:21px;font-weight:800;color:var(--accent);margin-bottom:8px}
+.item b,.why b{color:var(--navy)}.item p,.why p{color:var(--muted);font-size:15px;margin-top:3px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.step{border:1px solid var(--line);border-radius:10px;padding:20px;background:#fff}
-.step p{color:var(--muted)}
-.step b{color:var(--navy)}
+.step{border:1px solid var(--line);border-radius:10px;padding:20px;background:#fff}.step p{color:var(--muted)}.step b{color:var(--navy)}
 .vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.vids a{display:block;border:1px solid var(--line);border-radius:8px;padding:13px 15px;background:#fff;color:var(--ink);font-weight:600;text-decoration:none}
+.vids a{display:block;border:1px solid var(--line);border-radius:10px;padding:14px 15px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;min-height:52px}
 .vids a:hover{border-color:var(--accent);color:var(--accent)}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:10px}
 details summary{cursor:pointer;font-weight:700;color:var(--navy)}
 details p{color:var(--muted);margin-top:8px}
-.iptv-band{max-width:none;background:var(--navy);margin-top:30px;padding:0}
+.iptv-band{max-width:none;background:linear-gradient(118deg,#062a6f,#0a4fa3 55%,#8e1e5a);margin-top:30px;padding:0}
 .iptv-band .card{background:transparent;border:0;border-radius:0;box-shadow:none;color:#e6edf5;max-width:1120px;margin:0 auto;padding:40px 20px}
-.iptv-band h2{color:#fff}
-.iptv-band h3{color:#fff}
-.iptv-band .lead,.iptv-band .note{color:#aebfd2}
-.iptv-band .item,.iptv-band .step{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18)}
-.iptv-band .item b,.iptv-band .step b{color:#fff}
-.iptv-band .item p,.iptv-band .step p{color:#aebfd2}
-.iptv-band .step .n{color:var(--accent-soft)}
+.iptv-band h2,.iptv-band h3{color:#fff}.iptv-band .lead,.iptv-band .note{color:#c3d9f2}
+.iptv-band .item,.iptv-band .step{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
+.iptv-band .item b,.iptv-band .step b{color:#fff}.iptv-band .item p,.iptv-band .step p{color:#c3d9f2}.iptv-band .step .n{color:var(--yellow)}
 .book-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:6px}
+form[id]{scroll-margin-top:100px}
 .field label{display:block;font-weight:700;color:var(--navy);margin-bottom:6px;font-size:15px}
 .field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #b9c6d6;border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
 .field textarea{min-height:96px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);outline:3px solid rgba(11,99,206,.16)}
-.field:has(#bk-address){grid-column:1/-1}
-.book-btn{background:var(--accent);color:#fff;border:0;font-size:16px;width:100%}
-.book-form .book-btn{grid-column:1/-1}
-#book-success{display:none;border:1px solid #a9d8bd;background:#eef8f1;color:#14603a;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-weight:600}
-#book-success:target{display:block}
+.field.wide{grid-column:1/-1}
+.book-btn{background:linear-gradient(100deg,var(--navy),var(--sky));color:#fff;border:0}
+.book-form .book-btn{grid-column:1/-1;justify-self:start;width:auto;padding:11px 26px;font-size:15px}
+#book-success{display:none}
 .success{border:1px solid #a9d8bd;background:#eef8f1;color:#14603a;border-radius:8px;padding:14px 16px;margin-bottom:16px;font-weight:600}
-.support-box summary{font-size:19px}
-.support-box .items{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
-.sbtn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:8px;color:#fff;font-weight:700;text-decoration:none;margin-top:6px}
-.sbtn-call{background:var(--navy)}
-.sbtn-wa{background:var(--wa)}
-.support-box a:not(.sbtn){font-weight:600}
-.contact{background:var(--navy);border-color:var(--navy);color:#fff}
-.contact h2{color:#fff}
-.contact p{color:#c7d3e0}
-.contact .num{font-size:29px;font-weight:800;color:#fff;margin:8px 0 16px;letter-spacing:.01em}
+#book-success:target{display:block}
+.support-box summary{font-size:19px}.support-box .items{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.sbtn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:999px;color:#fff;font-weight:700;text-decoration:none;margin-top:6px}
+.sbtn-call{background:var(--navy)}.sbtn-wa{background:#128c4a}
+.contact{background:linear-gradient(118deg,#062a6f,#0a5fd7 70%,#ff2d55 135%);border:0;color:#fff}
+.contact h2{color:#fff}.contact p{color:#d9ecff}.contact .num{font-size:29px;font-weight:800;color:#fff;margin:8px 0 16px}
 .btn-save{background:#fff;color:var(--navy)}
 footer{background:var(--navy);color:#b9c7d8;text-align:center;padding:30px 20px 38px;margin-top:34px}
-footer .tru{color:#fff;font-weight:800;font-size:18px;margin-bottom:8px}
-footer a{color:var(--accent-soft)}
+footer .tru{color:#fff;font-weight:800;font-size:18px;margin-bottom:8px}footer a{color:#9fd0ff}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px 14px}
-.bar .btn{flex:0 1 230px}
-.btn-call{background:var(--navy);color:#fff}
-.btn-wa{background:var(--wa);color:#fff}
+.bar .btn{flex:0 1 200px;padding:10px 18px;font-size:15px;border-radius:999px;min-height:46px}
+.btn-call{background:var(--navy);color:#fff}.btn-wa{background:#128c4a;color:#fff}
+.speed-box{border:1.5px solid #b7c9dd;border-radius:14px;padding:24px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06);scroll-margin-top:96px}
+.speed-box>h3{margin:0 0 18px;font-size:23px}
+.lvlbadge{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:900;letter-spacing:.06em;padding:5px 12px;border-radius:999px;vertical-align:middle;margin-right:8px}
+.lvlbadge.gold{background:var(--pink)}
+.box-form{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
 @media (max-width:900px){
-.hero-inner{grid-template-columns:minmax(0,1fr);padding:40px 20px 36px;gap:28px}
-.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero-inner{grid-template-columns:minmax(0,1fr);padding:38px 20px 4px;gap:22px}
+.levels{grid-template-columns:minmax(0,1fr)}
 .docs,.items,.why,.vids,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan-row{grid-template-columns:150px 125px 185px}.plan-perks{grid-column:1/-1}.rowbook{grid-column:1/-1;justify-self:start}
+.topnav{display:none}
 }
 @media (max-width:640px){
 .card{padding:22px 18px}
 .grid,.docs,.items,.why,.vids,.steps,.support-box .items{grid-template-columns:minmax(0,1fr)}
 .book-form{grid-template-columns:minmax(0,1fr)}
-.field:has(#bk-address){grid-column:auto}
-.book-form .book-btn{grid-column:auto}
-h2{font-size:24px}
-.hero .sub{font-size:17px}
-.bar .btn{flex:1 1 0;padding:12px 10px;font-size:15px}
-section{padding:24px 14px 0}
-.stats{padding:0 14px}
+.field.wide,.book-form .book-btn{grid-column:auto}
+h2{font-size:24px}.herosub{font-size:16px}
+.bar .btn{flex:1 1 0;padding:11px 10px}
+section{padding:24px 14px 0}.stats,.levels{padding-left:14px;padding-right:14px}
+.levels{display:flex;flex-direction:column}
+.lvl2{order:-1}
+.plan-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;padding:15px 16px}
+.plan-duration,.plan-perks,.rowbook{grid-column:1/-1}
+.plan-monthly b{font-size:25px}.speed-box{padding:18px}
+.top{padding:10px 14px}.topbtn{padding:9px 14px;font-size:14px;margin-left:auto}
+.hero-inner{padding:34px 16px 2px}
 }
 
-.speed-box{border:1.5px solid #b7c9dd;border-radius:14px;padding:24px;margin-top:22px;background:#fff;box-shadow:0 1px 3px rgba(16,24,40,.06)}
-.speed-box>h3{color:var(--navy);margin:0 0 18px;font-size:23px}
-.box-form{margin-top:20px;border-top:1px solid var(--line);padding-top:20px}
-.field.wide{grid-column:1/-1}
-@media (max-width:900px){.plan-row{grid-template-columns:150px 135px 190px}.plan-perks{grid-column:1/-1}}
-@media (max-width:640px){.plan-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;padding:15px 16px}.plan-duration,.plan-perks{grid-column:1/-1}.plan-monthly b{font-size:25px}.speed-box{padding:18px}.field.wide{grid-column:auto}}
-
-/* compact professional buttons */
-.bar .btn{flex:0 1 200px;padding:9px 18px;font-size:15px;border-radius:999px}
-.sbtn{border-radius:999px;padding:8px 16px;font-size:15px}
-.book-form .book-btn{grid-column:1/-1;justify-self:start;width:auto;padding:10px 24px;font-size:15px}
-@media (max-width:640px){.bar .btn{flex:1 1 0;padding:10px 10px}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="brand"><img src="logo.png" alt="GTPL logo"> GTPL Surat</div>
+  <nav class="topnav" aria-label="Main">
+    <a href="#plans">Plans</a><a href="#documents">Documents</a><a href="#iptv">IPTV</a><a href="#support">Support</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="topbtn" href="#book-200" data-book="200" data-months="12">Book Speed Plan</a>
 </header>
 
 <div class="hero"><div class="hero-inner"><div>
-<p class="welcome">Welcome to GTPL Surat</p>
-<h1>GTPL TruFiber</h1>
-<p class="sub">Fiber Broadband for Homes, Shops, Offices &amp; Factories</p>
-<p class="who">Nasru Saiyed · Senior Sales Executive</p>
-<div class="cta"><a class="btn btn-primary" href="#plans">See Plans</a><a class="btn btn-secondary" href="#plans">Book Your Plan</a></div>
-</div><div class="hero-card">
-<p class="hero-card-title">With Every Connection</p>
-<ul class="hero-points"><li>Free To Use Router</li><li>Free Installation</li><li>Zero Deposit</li><li>14 OTT Apps</li></ul>
-</div></div></div>
+<p class="eyebrow">Welcome to GTPL Surat · GTPL TruFiber</p>
+<h1 class="speednum"><span class="sr-only">GTPL TruFiber Surat — </span>100 Mbps+</h1>
+<div class="tagline">Speed जो रुकने न दे</div>
+<p class="herosub">Gaming, live match और बड़े download — बिना lag के। Fiber Broadband for Homes, Shops, Offices &amp; Factories, All Surat City.</p>
+<p class="who">Nasru Saiyed · Senior Sales Executive · GTPL TruFiber Surat</p>
+<p class="chips-title">With Every Connection</p><ul class="chips"><li>Free To Use Router</li><li>Free Installation</li><li>Zero Deposit</li><li>14 OTT Apps</li><li>GST Included</li></ul>
+<div class="cta"><a class="btn btn-primary" href="#plans">See Plans ↓</a><a class="btn btn-secondary" href="#book-200" data-book="200" data-months="12">Gaming Plan Book करो →</a></div>
+</div><div class="perf" aria-label="Performance bars">
+<div class="perf-row">Ping — Low<div class="track"><i class="f-white"></i></div></div>
+<div class="perf-row">Download — Fast<div class="track"><i class="f-yellow"></i></div></div>
+<div class="perf-row">Lag — Zero<div class="track"><i class="f-green"></i></div></div>
+<p class="perf-note">Same Upload &amp; Download · Symmetric Fiber Speed</p>
+</div></div>
+<div class="levels" aria-label="Choose your level">
+<a class="level lvl1" href="#book-100" data-book="100" data-months="12"><span class="lvl-tag">LEVEL 1</span><span class="lvl-speed">100 Mbps</span><span class="lvl-sub">₹429/month से · Book →</span></a>
+<a class="level lvl2" href="#book-200" data-book="200" data-months="12"><span class="lvl-tag">LEVEL 2 ★</span><span class="lvl-speed">200 Mbps</span><span class="lvl-sub">₹499/month से · Gaming Plan · Book →</span></a>
+<a class="level gaming" href="#book-200" data-book="200" data-months="5"><span class="lvl-tag">GAMING PLAN</span><span class="lvl-speed">Lag Zero</span><span class="lvl-sub">Ping Low · Fast Download · Book करो →</span></a>
+</div></div>
 <div class="stats">
   <div class="stat"><b>200 Mbps</b><span>fiber</span></div>
   <div class="stat"><b>14 OTT apps</b><span>entertainment</span></div>
@@ -184,11 +197,11 @@ section{padding:24px 14px 0}
     <h2>Plans — Choose Your Plan</h2>
     <p class="lead">The longer the plan, the lower the monthly price.</p>
     <p id="book-success" class="success"><strong>Thank You!</strong> आपका booking हो गया है। हम आपको call/message करके आगे की details देंगे।</p>
-    <div class="speed-box"><h3>100 Mbps</h3><div class="plan-rows">
-        <div class="plan-row"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹489</b>/month</span><span class="plan-total">Total <b>₹2,885</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-        <div class="plan-row"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹459</b>/month</span><span class="plan-total">Total <b>₹4,875</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-        <div class="plan-row"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹429</b>/month</span><span class="plan-total">Total <b>₹6,075</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-      </div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+    <div class="speed-box" id="box-100"><h3><span class="lvlbadge">LEVEL 1</span>100 Mbps</h3><div class="plan-rows">
+        <div class="plan-row"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹489</b>/month</span><span class="plan-total">Total <b>₹2,885</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-100" data-book="100" data-months="5">Book →</a></div>
+        <div class="plan-row"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹459</b>/month</span><span class="plan-total">Total <b>₹4,875</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-100" data-book="100" data-months="9">Book →</a></div>
+        <div class="plan-row"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹429</b>/month</span><span class="plan-total">Total <b>₹6,075</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-100" data-book="100" data-months="12">Book →</a></div>
+      </div><form id="book-100" class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
       <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
       <input type="hidden" name="_captcha" value="false">
@@ -203,11 +216,11 @@ section{padding:24px 14px 0}
       <div class="field wide"><label for="bk100-address">Address *</label><textarea id="bk100-address" name="address" placeholder="Full address with area and pincode" required></textarea></div>
       <button class="btn book-btn" type="submit">Submit Booking</button>
     </form></div>
-    <div class="speed-box"><h3>200 Mbps</h3><div class="plan-rows">
-        <div class="plan-row pop"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹559</b>/month</span><span class="plan-total">Total <b>₹3,297</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-        <div class="plan-row pop"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹529</b>/month</span><span class="plan-total">Total <b>₹5,618</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-        <div class="plan-row pop"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹499</b>/month</span><span class="plan-total">Total <b>₹7,066</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span></div>
-      </div><form class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
+    <div class="speed-box" id="box-200"><h3><span class="lvlbadge gold">LEVEL 2 ★</span>200 Mbps — Gaming Plan</h3><div class="plan-rows">
+        <div class="plan-row pop"><span class="plan-duration">3+2 · 5 Months</span><span class="plan-monthly"><b>₹559</b>/month</span><span class="plan-total">Total <b>₹3,297</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-200" data-book="200" data-months="5">Book →</a></div>
+        <div class="plan-row pop"><span class="plan-duration">6+3 · 9 Months</span><span class="plan-monthly"><b>₹529</b>/month</span><span class="plan-total">Total <b>₹5,618</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-200" data-book="200" data-months="9">Book →</a></div>
+        <div class="plan-row pop"><span class="plan-duration">9+3 · 12 Months</span><span class="plan-monthly"><b>₹499</b>/month</span><span class="plan-total">Total <b>₹7,066</b> · GST included</span><span class="plan-perks">Free To Use Router · Free Installation · 14 OTT Apps</span><a class="rowbook" href="#book-200" data-book="200" data-months="12">Book →</a></div>
+      </div><form id="book-200" class="book-form box-form" action="https://formsubmit.co/gtpltrufiber@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New GTPL Surat Plan Booking">
       <input type="hidden" name="_next" value="https://gtpltrufiber-byte.github.io/gtplsurat/#book-success">
       <input type="hidden" name="_captcha" value="false">
@@ -228,7 +241,7 @@ section{padding:24px 14px 0}
 </section>
 
 
-<section>
+<section id="documents">
   <div class="card">
     <h2>Documents — Required Documents</h2>
     <p class="lead">You only need these 5 things for a connection.</p>
@@ -358,7 +371,7 @@ section{padding:24px 14px 0}
   </details>
 </section>
 
-<section>
+<section id="contact">
   <div class="card contact">
     <h2>Nasru Saiyed</h2>
     <p>Senior Sales Executive · Company Employee · GTPL TruFiber Surat</p>
@@ -379,5 +392,15 @@ section{padding:24px 14px 0}
   <a class="btn btn-call" href="tel:+919898736123">Call 98987 36123</a>
   <a class="btn btn-wa" href="https://wa.me/919898736123?text=Namaste%2C%20mujhe%20GTPL%20Surat%20mein%20naya%20connection%20chahiye" target="_blank" rel="noopener">WhatsApp</a>
 </div>
+<script>
+document.querySelectorAll('[data-book]').forEach(function(el){
+  el.addEventListener('click',function(){
+    var sel=document.getElementById(el.getAttribute('data-book')==='100'?'bk100-plan':'bk200-plan');
+    if(!sel) return;
+    var needle=el.getAttribute('data-months')==='5'?'3+2':(el.getAttribute('data-months')==='9'?'6+3':'9+3');
+    for(var i=0;i<sel.options.length;i++){ if(sel.options[i].value.indexOf(needle)>-1){ sel.selectedIndex=i; break; } }
+  });
+});
+</script>
 </body>
 </html>
